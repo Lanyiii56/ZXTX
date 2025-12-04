@@ -1,0 +1,276 @@
+// cover some element-ui styles - 现代化UI主题
+
+// 面包屑
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  font-weight: 500 !important;
+  color: #606266;
+}
+
+// 简洁按钮样式 - 实心按钮
+.el-button--primary {
+  background: #667eea !important;
+  border-color: #667eea !important;
+  color: #fff !important;
+  
+  &:hover, &:focus {
+    background: #5a6fd6 !important;
+    border-color: #5a6fd6 !important;
+  }
+}
+
+.el-button--success {
+  background: #52c41a !important;
+  border-color: #52c41a !important;
+  color: #fff !important;
+  
+  &:hover, &:focus {
+    background: #73d13d !important;
+    border-color: #73d13d !important;
+  }
+}
+
+.el-button--danger {
+  background: #ff4d4f !important;
+  border-color: #ff4d4f !important;
+  color: #fff !important;
+  
+  &:hover, &:focus {
+    background: #ff7875 !important;
+    border-color: #ff7875 !important;
+  }
+}
+
+.el-button--warning {
+  background: #faad14 !important;
+  border-color: #faad14 !important;
+  color: #fff !important;
+  
+  &:hover, &:focus {
+    background: #ffc53d !important;
+    border-color: #ffc53d !important;
+  }
+}
+
+// plain按钮样式 - 边框按钮，字体颜色清晰
+.el-button--primary.is-plain {
+  background: #fff !important;
+  border-color: #667eea !important;
+  color: #667eea !important;
+  
+  &:hover, &:focus {
+    background: #667eea !important;
+    color: #fff !important;
+  }
+}
+
+.el-button--danger.is-plain {
+  background: #fff !important;
+  border-color: #ff4d4f !important;
+  color: #ff4d4f !important;
+  
+  &:hover, &:focus {
+    background: #ff4d4f !important;
+    color: #fff !important;
+  }
+}
+
+.el-button--warning.is-plain {
+  background: #fff !important;
+  border-color: #faad14 !important;
+  color: #faad14 !important;
+  
+  &:hover, &:focus {
+    background: #faad14 !important;
+    color: #fff !important;
+  }
+}
+
+.el-button--success.is-plain {
+  background: #fff !important;
+  border-color: #52c41a !important;
+  color: #52c41a !important;
+  
+  &:hover, &:focus {
+    background: #52c41a !important;
+    color: #fff !important;
+  }
+}
+
+// 简洁卡片样式
+.el-card {
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  
+  .el-card__header {
+    border-bottom: 1px solid #f0f2f5;
+    padding: 14px 16px;
+    font-weight: 600;
+  }
+}
+
+// 简洁表格样式
+.el-table {
+  border-radius: 8px;
+  
+  th.el-table__cell {
+    background: #fafafa !important;
+    color: #303133;
+    font-weight: 600;
+  }
+  
+  .el-table__row:hover > td {
+    background: #f5f7fa !important;
+  }
+}
+
+// 简洁对话框
+.el-dialog {
+  border-radius: 8px !important;
+  
+  .el-dialog__header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f2f5;
+    
+    .el-dialog__title {
+      color: #303133;
+      font-weight: 600;
+      font-size: 16px;
+    }
+  }
+  
+  .el-dialog__body {
+    padding: 20px;
+  }
+  
+  .el-dialog__footer {
+    padding: 12px 20px;
+    border-top: 1px solid #f0f2f5;
+  }
+}
+
+// 现代化表单
+.el-form-item__label {
+  font-weight: 500;
+  color: #303133;
+}
+
+.el-input__inner, .el-textarea__inner {
+  border-radius: 8px !important;
+  border: 1px solid #e4e7ed !important;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+  }
+}
+
+// 简洁分页
+.el-pagination {
+  .el-pager li {
+    border-radius: 4px;
+    
+    &.active {
+      background: #667eea !important;
+    }
+  }
+}
+
+// 简洁标签
+.el-tag {
+  border-radius: 4px;
+}
+
+// 简洁开关
+.el-switch.is-checked .el-switch__core {
+  background: #667eea !important;
+  border-color: #667eea !important;
+}
+
+.el-upload {
+  input[type="file"] {
+    display: none !important;
+  }
+}
+
+.el-upload__input {
+  display: none;
+}
+
+.cell {
+  .el-tag {
+    margin-right: 0px;
+  }
+}
+
+.small-padding {
+  .cell {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
+.fixed-width {
+  .el-button--mini {
+    padding: 7px 10px;
+    width: 60px;
+  }
+}
+
+.status-col {
+  .cell {
+    padding: 0 10px;
+    text-align: center;
+
+    .el-tag {
+      margin-right: 0px;
+    }
+  }
+}
+
+// to fixed https://github.com/ElemeFE/element/issues/2461
+.el-dialog {
+  transform: none;
+  left: 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+// refine element ui upload
+.upload-container {
+  .el-upload {
+    width: 100%;
+
+    .el-upload-dragger {
+      width: 100%;
+      height: 200px;
+    }
+  }
+}
+
+// dropdown
+.el-dropdown-menu {
+  a {
+    display: block
+  }
+}
+
+// fix date-picker ui bug in filter-item
+.el-range-editor.el-input__inner {
+  display: inline-flex !important;
+}
+
+// to fix el-date-picker css style
+.el-range-separator {
+  box-sizing: content-box;
+}
+
+.el-menu--collapse
+  > div
+  > .el-submenu
+  > .el-submenu__title
+  .el-submenu__icon-arrow {
+  display: none;
+}

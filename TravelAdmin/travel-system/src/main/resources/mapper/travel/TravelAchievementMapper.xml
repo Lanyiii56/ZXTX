@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.admin.travel.mapper.TravelAchievementMapper">
+    
+    <resultMap type="TravelAchievement" id="TravelAchievementResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="achievementId" column="achievement_id"/>
+        <result property="achievementName" column="achievement_name"/>
+        <result property="achievementIcon" column="achievement_icon"/>
+        <result property="unlockedAt" column="unlocked_at"/>
+        <result property="userName" column="user_name"/>
+    </resultMap>
+
+    <sql id="selectVo">
+        select a.id, a.user_id, a.achievement_id, a.achievement_name, a.achievement_icon, a.unlocked_at,
+               u.username as user_name
+        from user_achievements a
+        left join travel_user u on a.user_id = u.id
+    </sql>
+
+    <select id="selectTravelAchievementList" parameterType="TravelAchievement" resultMap="TravelAchievementResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="userId != null">AND a.user_id = #{userId}</if>
+            <if test="achievementId != null and achievementId != ''">AND a.achievement_id = #{achievementId}</if>
+            <if test="achievementName != null and achievementName != ''">AND a.achievement_name like concat('%', #{achievementName}, '%')</if>
+            <if test="userName != null and userName != ''">AND u.username like concat('%', #{userName}, '%')</if>
+        </where>
+        order by a.unlocked_at desc
+    </select>
+
+    <select id="selectTravelAchievementById" parameterType="Long" resultMap="TravelAchievementResult">
+        <include refid="selectVo"/> where a.id = #{id}
+    </select>
+
+    <insert id="insertTravelAchievement" parameterType="TravelAchievement" useGeneratedKeys="true" keyProperty="id">
+        insert into user_achievements (user_id, achievement_id, achievement_name, achievement_icon, unlocked_at)
+        values (#{userId}, #{achievementId}, #{achievementName}, #{achievementIcon}, #{unlockedAt})
+    </insert>
+
+    <update id="updateTravelAchievement" parameterType="TravelAchievement">
+        update user_achievements
+        <set>
+            <if test="achievementName != null">achievement_name = #{achievementName},</if>
+            <if test="achievementIcon != null">achievement_icon = #{achievementIcon},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTravelAchievementById" parameterType="Long">
+        delete from user_achievements where id = #{id}
+    </delete>
+
+    <delete id="deleteTravelAchievementByIds" parameterType="Long">
+        delete from user_achievements where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

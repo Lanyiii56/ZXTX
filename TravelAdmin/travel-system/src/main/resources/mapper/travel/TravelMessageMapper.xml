@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.admin.travel.mapper.TravelMessageMapper">
+    
+    <resultMap type="TravelMessage" id="TravelMessageResult">
+        <result property="id" column="id"/>
+        <result property="senderId" column="sender_id"/>
+        <result property="senderName" column="sender_name"/>
+        <result property="receiverId" column="receiver_id"/>
+        <result property="receiverName" column="receiver_name"/>
+        <result property="content" column="content"/>
+        <result property="type" column="type"/>
+        <result property="isRead" column="is_read"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectVo">
+        select m.id, m.sender_id, s.username as sender_name, m.receiver_id, r.username as receiver_name,
+               m.content, m.type, m.is_read, m.create_time
+        from messages m
+        left join travel_user s on m.sender_id = s.id
+        left join travel_user r on m.receiver_id = r.id
+    </sql>
+
+    <select id="selectTravelMessageList" parameterType="TravelMessage" resultMap="TravelMessageResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="senderId != null">AND m.sender_id = #{senderId}</if>
+            <if test="receiverId != null">AND m.receiver_id = #{receiverId}</if>
+            <if test="senderName != null and senderName != ''">AND s.username like concat('%', #{senderName}, '%')</if>
+            <if test="receiverName != null and receiverName != ''">AND r.username like concat('%', #{receiverName}, '%')</if>
+            <if test="type != null and type != ''">AND m.type = #{type}</if>
+            <if test="isRead != null">AND m.is_read = #{isRead}</if>
+        </where>
+        order by m.create_time desc
+    </select>
+
+    <select id="selectTravelMessageById" parameterType="Long" resultMap="TravelMessageResult">
+        <include refid="selectVo"/> where m.id = #{id}
+    </select>
+
+    <delete id="deleteTravelMessageById" parameterType="Long">delete from messages where id = #{id}</delete>
+
+    <delete id="deleteTravelMessageByIds" parameterType="Long">
+        delete from messages where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

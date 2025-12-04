@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.admin.travel.mapper.TravelFavoriteMapper">
+    
+    <resultMap type="TravelFavorite" id="TravelFavoriteResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="spotId" column="spot_id"/>
+        <result property="createTime" column="create_time"/>
+        <result property="userName" column="user_name"/>
+        <result property="spotName" column="spot_name"/>
+    </resultMap>
+
+    <sql id="selectVo">
+        select f.id, f.user_id, f.spot_id, f.create_time,
+               u.username as user_name, s.name as spot_name
+        from favorites f
+        left join travel_user u on f.user_id = u.id
+        left join travel_spot s on f.spot_id = s.id
+    </sql>
+
+    <select id="selectTravelFavoriteList" parameterType="TravelFavorite" resultMap="TravelFavoriteResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="userId != null">AND f.user_id = #{userId}</if>
+            <if test="spotId != null">AND f.spot_id = #{spotId}</if>
+            <if test="userName != null and userName != ''">AND u.username like concat('%', #{userName}, '%')</if>
+            <if test="spotName != null and spotName != ''">AND s.name like concat('%', #{spotName}, '%')</if>
+        </where>
+        order by f.create_time desc
+    </select>
+
+    <select id="selectTravelFavoriteById" parameterType="Long" resultMap="TravelFavoriteResult">
+        <include refid="selectVo"/> where f.id = #{id}
+    </select>
+
+    <insert id="insertTravelFavorite" parameterType="TravelFavorite" useGeneratedKeys="true" keyProperty="id">
+        insert into favorites (user_id, spot_id, create_time)
+        values (#{userId}, #{spotId}, #{createTime})
+    </insert>
+
+    <delete id="deleteTravelFavoriteById" parameterType="Long">
+        delete from favorites where id = #{id}
+    </delete>
+
+    <delete id="deleteTravelFavoriteByIds" parameterType="Long">
+        delete from favorites where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

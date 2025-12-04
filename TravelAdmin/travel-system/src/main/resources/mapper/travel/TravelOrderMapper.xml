@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.admin.travel.mapper.TravelOrderMapper">
+    
+    <resultMap type="TravelOrder" id="TravelOrderResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="spotId" column="spot_id"/>
+        <result property="spotName" column="spot_name"/>
+        <result property="amount" column="amount"/>
+        <result property="orderStatus" column="order_status"/>
+        <result property="visitDate" column="visit_date"/>
+        <result property="visitorCount" column="visitor_count"/>
+        <result property="contactName" column="contact_name"/>
+        <result property="contactPhone" column="contact_phone"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="selectVo">
+        select o.id, o.user_id, u.username as user_name, o.spot_id, s.name as spot_name,
+               o.amount, o.order_status, o.visit_date, o.visitor_count, o.contact_name, o.contact_phone,
+               o.created_at, o.updated_at
+        from travel_order o
+        left join travel_user u on o.user_id = u.id
+        left join travel_spot s on o.spot_id = s.id
+    </sql>
+
+    <select id="selectTravelOrderList" parameterType="TravelOrder" resultMap="TravelOrderResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="userId != null">AND o.user_id = #{userId}</if>
+            <if test="spotId != null">AND o.spot_id = #{spotId}</if>
+            <if test="orderStatus != null and orderStatus != ''">AND o.order_status = #{orderStatus}</if>
+            <if test="params.beginTime != null and params.beginTime != ''">AND o.created_at &gt;= #{params.beginTime}</if>
+            <if test="params.endTime != null and params.endTime != ''">AND o.created_at &lt;= #{params.endTime}</if>
+        </where>
+        order by o.id desc
+    </select>
+
+    <select id="selectTravelOrderById" parameterType="Long" resultMap="TravelOrderResult">
+        <include refid="selectVo"/> where o.id = #{id}
+    </select>
+
+    <insert id="insertTravelOrder" parameterType="TravelOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into travel_order (user_id, spot_id, amount, order_status, visit_date, visitor_count, contact_name, contact_phone, created_at)
+        values (#{userId}, #{spotId}, #{amount}, #{orderStatus}, #{visitDate}, #{visitorCount}, #{contactName}, #{contactPhone}, #{createdAt})
+    </insert>
+
+    <update id="updateTravelOrder" parameterType="TravelOrder">
+        update travel_order
+        <set>
+            <if test="orderStatus != null and orderStatus != ''">order_status = #{orderStatus},</if>
+            <if test="visitDate != null">visit_date = #{visitDate},</if>
+            <if test="visitorCount != null">visitor_count = #{visitorCount},</if>
+            <if test="contactName != null">contact_name = #{contactName},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTravelOrderById" parameterType="Long">delete from travel_order where id = #{id}</delete>
+
+    <delete id="deleteTravelOrderByIds" parameterType="Long">
+        delete from travel_order where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

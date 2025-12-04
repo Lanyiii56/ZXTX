@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.admin.travel.mapper.TravelFollowMapper">
+    
+    <resultMap type="TravelFollow" id="TravelFollowResult">
+        <result property="id" column="id"/>
+        <result property="followerId" column="follower_id"/>
+        <result property="followerName" column="follower_name"/>
+        <result property="followingId" column="following_id"/>
+        <result property="followingName" column="following_name"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectVo">
+        select f.id, f.follower_id, u1.username as follower_name, f.following_id, u2.username as following_name, f.create_time
+        from follows f
+        left join travel_user u1 on f.follower_id = u1.id
+        left join travel_user u2 on f.following_id = u2.id
+    </sql>
+
+    <select id="selectTravelFollowList" parameterType="TravelFollow" resultMap="TravelFollowResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="followerId != null">AND f.follower_id = #{followerId}</if>
+            <if test="followingId != null">AND f.following_id = #{followingId}</if>
+            <if test="followerName != null and followerName != ''">AND u1.username like concat('%', #{followerName}, '%')</if>
+            <if test="followingName != null and followingName != ''">AND u2.username like concat('%', #{followingName}, '%')</if>
+        </where>
+        order by f.create_time desc
+    </select>
+
+    <select id="selectTravelFollowById" parameterType="Long" resultMap="TravelFollowResult">
+        <include refid="selectVo"/> where f.id = #{id}
+    </select>
+
+    <delete id="deleteTravelFollowById" parameterType="Long">delete from follows where id = #{id}</delete>
+
+    <delete id="deleteTravelFollowByIds" parameterType="Long">
+        delete from follows where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

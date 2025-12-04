@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.admin.travel.mapper.TravelHotelMapper">
+    
+    <resultMap type="TravelHotel" id="TravelHotelResult">
+        <result property="id" column="id"/>
+        <result property="regionId" column="region_id"/>
+        <result property="regionName" column="region_name"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="address" column="address"/>
+        <result property="priceMin" column="price_min"/>
+        <result property="priceMax" column="price_max"/>
+        <result property="rating" column="rating"/>
+        <result property="commentCount" column="comment_count"/>
+        <result property="stars" column="stars"/>
+        <result property="latitude" column="latitude"/>
+        <result property="longitude" column="longitude"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="facilities" column="facilities"/>
+        <result property="phone" column="phone"/>
+        <result property="checkInTime" column="check_in_time"/>
+        <result property="checkOutTime" column="check_out_time"/>
+        <result property="ctripUrl" column="ctrip_url"/>
+        <result property="meituanUrl" column="meituan_url"/>
+        <result property="qunarUrl" column="qunar_url"/>
+        <result property="bookingUrl" column="booking_url"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectVo">
+        select h.id, h.region_id, r.name as region_name, h.name, h.description, h.address,
+               h.price_min, h.price_max, h.rating, h.comment_count, h.stars, h.latitude, h.longitude,
+               h.image_url, h.facilities, h.phone, h.check_in_time, h.check_out_time,
+               h.ctrip_url, h.meituan_url, h.qunar_url, h.booking_url, h.status, h.create_time
+        from travel_hotel h left join travel_region r on h.region_id = r.id
+    </sql>
+
+    <select id="selectTravelHotelList" parameterType="TravelHotel" resultMap="TravelHotelResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="name != null and name != ''">AND h.name like concat('%', #{name}, '%')</if>
+            <if test="regionId != null">AND h.region_id = #{regionId}</if>
+            <if test="status != null and status != ''">AND h.status = #{status}</if>
+        </where>
+        order by h.id desc
+    </select>
+
+    <select id="selectTravelHotelById" parameterType="Long" resultMap="TravelHotelResult">
+        <include refid="selectVo"/> where h.id = #{id}
+    </select>
+
+    <insert id="insertTravelHotel" parameterType="TravelHotel" useGeneratedKeys="true" keyProperty="id">
+        insert into travel_hotel (region_id, name, description, address, price_min, price_max, rating, comment_count,
+            stars, latitude, longitude, image_url, facilities, phone, check_in_time, check_out_time,
+            ctrip_url, meituan_url, qunar_url, booking_url, status, create_time)
+        values (#{regionId}, #{name}, #{description}, #{address}, #{priceMin}, #{priceMax}, #{rating}, #{commentCount},
+            #{stars}, #{latitude}, #{longitude}, #{imageUrl}, #{facilities}, #{phone}, #{checkInTime}, #{checkOutTime},
+            #{ctripUrl}, #{meituanUrl}, #{qunarUrl}, #{bookingUrl}, #{status}, #{createTime})
+    </insert>
+
+    <update id="updateTravelHotel" parameterType="TravelHotel">
+        update travel_hotel
+        <set>
+            <if test="regionId != null">region_id = #{regionId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="priceMin != null">price_min = #{priceMin},</if>
+            <if test="priceMax != null">price_max = #{priceMax},</if>
+            <if test="rating != null">rating = #{rating},</if>
+            <if test="commentCount != null">comment_count = #{commentCount},</if>
+            <if test="stars != null">stars = #{stars},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="facilities != null">facilities = #{facilities},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="checkInTime != null">check_in_time = #{checkInTime},</if>
+            <if test="checkOutTime != null">check_out_time = #{checkOutTime},</if>
+            <if test="ctripUrl != null">ctrip_url = #{ctripUrl},</if>
+            <if test="meituanUrl != null">meituan_url = #{meituanUrl},</if>
+            <if test="qunarUrl != null">qunar_url = #{qunarUrl},</if>
+            <if test="bookingUrl != null">booking_url = #{bookingUrl},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTravelHotelById" parameterType="Long">delete from travel_hotel where id = #{id}</delete>
+
+    <delete id="deleteTravelHotelByIds" parameterType="Long">
+        delete from travel_hotel where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

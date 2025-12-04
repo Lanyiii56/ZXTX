@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.admin.travel.mapper.TravelCommentMapper">
+    
+    <resultMap type="TravelComment" id="TravelCommentResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="spotId" column="spot_id"/>
+        <result property="spotName" column="spot_name"/>
+        <result property="content" column="content"/>
+        <result property="rating" column="rating"/>
+        <result property="likes" column="likes"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="replyToUserId" column="reply_to_user_id"/>
+        <result property="replyToUserName" column="reply_to_user_name"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectVo">
+        select c.id, c.user_id, c.user_name, c.spot_id, s.name as spot_name,
+               c.content, c.rating, c.likes, c.parent_id, c.reply_to_user_id, c.reply_to_user_name, c.created_at
+        from travel_comment c
+        left join travel_spot s on c.spot_id = s.id
+    </sql>
+
+    <select id="selectTravelCommentList" parameterType="TravelComment" resultMap="TravelCommentResult">
+        <include refid="selectVo"/>
+        <where>
+            <if test="userId != null">AND c.user_id = #{userId}</if>
+            <if test="spotId != null">AND c.spot_id = #{spotId}</if>
+            <if test="spotName != null and spotName != ''">AND s.name like concat('%', #{spotName}, '%')</if>
+            <if test="userName != null and userName != ''">AND c.user_name like concat('%', #{userName}, '%')</if>
+            <if test="rating != null">AND c.rating = #{rating}</if>
+            <if test="content != null and content != ''">AND c.content like concat('%', #{content}, '%')</if>
+        </where>
+        order by c.created_at desc
+    </select>
+
+    <select id="selectTravelCommentById" parameterType="Long" resultMap="TravelCommentResult">
+        <include refid="selectVo"/> where c.id = #{id}
+    </select>
+
+    <delete id="deleteTravelCommentById" parameterType="Long">delete from travel_comment where id = #{id}</delete>
+
+    <delete id="deleteTravelCommentByIds" parameterType="Long">
+        delete from travel_comment where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

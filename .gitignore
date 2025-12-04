@@ -1,0 +1,39 @@
+# ===== 通用 =====
+.DS_Store
+*.log
+*.tmp
+*.swp
+.idea/
+*.iml
+
+# ===== Node.js (前端) =====
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ===== Java (后端) =====
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+
+# ===== IDE =====
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# ===== 系统文件 =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
